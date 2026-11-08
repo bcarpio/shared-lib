@@ -1,0 +1,24 @@
+# .outcomeops.yaml - OutcomeOps AI Assist repository configuration
+#
+# shared-lib is the PRODUCER repo in the cross-repo symbol-resolution test pair
+# (consumer = consumer-app). Exports shared_lib.math_utils + shared_lib.string_utils.
+
+version: "1.0"
+
+code_generation:
+  backend: "python"
+
+project_context: |
+  shared-lib is a tiny Python library used to exercise OutcomeOps cross-repo
+  (ADR-055 section 3) symbol resolution. consumer-app imports shared_lib.math_utils
+  and shared_lib.string_utils and calls their functions across the repo boundary.
+
+testing:
+  framework: "pytest"
+  test_directory: "tests"
+  min_coverage: 0
+
+ingestion:
+  symbol_graph:
+    enabled: true
+    languages: ["python"]
